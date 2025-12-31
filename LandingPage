@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negos Devis - Faites vérifier votre devis travaux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FF6B35;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .alert-badge {
+            background: #FF6B35;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .founder-intro {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px auto;
+            max-width: 700px;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefits-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .benefits-list li {
+            padding: 12px 0;
+            font-size: 18px;
+        }
+
+        .benefits-list li:before {
+            content: "✅ ";
+            margin-right: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #FF6B35;
+            color: white;
+            padding: 20px 50px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,53,0.6);
+        }
+
+        .trust-badges {
+            margin-top: 30px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-white {
+            background: white;
+        }
+
+        .section-gray {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        /* Video Section */
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            aspect-ratio: 16/9;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #FF6B35;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .problem-card h3 {
+            color: #FF6B35;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        /* Solution Steps */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        /* Report Preview */
+        .report-preview {
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .report-preview h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .report-preview ul {
+            list-style: none;
+        }
+
+        .report-preview li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .report-preview li:before {
+            content: "✅ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .benefit-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .trust-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .trust-section h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .guarantee-box {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .guarantee-box ul {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .guarantee-box li {
+            padding: 12px 0;
+            font-size: 18px;
+        }
+
+        .guarantee-box li:before {
+            content: "✅ ";
+        }
+
+        /* Pricing */
+        .pricing-section {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+        }
+
+        .pricing-box {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            color: #333;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .price-comparison {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .price-comparison .loss-item {
+            padding: 15px;
+            background: #ffe6e6;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .price {
+            font-size: 72px;
+            font-weight: bold;
+            color: #FF6B35;
+            margin: 30px 0;
+        }
+
+        .price-features {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .price-features li {
+            padding: 12px 0;
+            font-size: 18px;
+        }
+
+        .price-features li:before {
+            content: "✅ ";
+            color: #28a745;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .faq-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #FF6B35 0%, #ff8c42 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .cta-steps {
+            max-width: 700px;
+            margin: 40px auto;
+            text-align: left;
+            font-size: 20px;
+        }
+
+        .cta-steps div {
+            padding: 15px 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .price {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">🛡️ NEGOS DEVIS</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="alert-badge">🚨 VOUS AVEZ UN DEVIS TRAVAUX ENTRE LES MAINS ?</div>
+            <h1>Ne signez pas avant de savoir<br>si vous payez le juste prix.</h1>
+            <p>Trop de particuliers signent des devis avec des prix gonflés,<br>
+            des quantités exagérées ou des lignes inutiles... sans même le savoir.</p>
+            
+            <div class="founder-intro">
+                <p><strong>Je suis Damien, artisan couvreur depuis 2018.</strong><br>
+                Avec mon réseau d'artisans de confiance, j'analyse votre devis<br>
+                en toute discrétion pour vous protéger des mauvaises surprises.</p>
+            </div>
+
+            <ul class="benefits-list">
+                <li>Analyse par un artisan du métier concerné</li>
+                <li>Rapport PDF complet en 24-72h</li>
+                <li>100% discret - Aucun contact avec votre artisan</li>
+                <li>49,99€ pour sécuriser des milliers d'euros</li>
+            </ul>
+
+            <a href="#formulaire" class="cta-button">JE VEUX FAIRE ANALYSER MON DEVIS - 49,99€</a>
+            
+            <div class="trust-badges">
+                🔒 Paiement 100% sécurisé · 🇫🇷 Service français · 🤐 Aucun appel, aucun spam
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="section-white">
+        <div class="container">
+            <h2 class="section-title">👀 Regardez : pourquoi vérifier votre devis peut vous sauver des milliers d'euros</h2>
+            <div class="video-container">
+                <div class="video-placeholder">
+                    📹 Votre vidéo YouTube/Vimeo ici<br>
+                    (Remplacer par: &lt;iframe src="URL_VIDEO"&gt;&lt;/iframe&gt;)
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#formulaire" class="cta-button">Envoyer mon devis maintenant</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section-gray">
+        <div class="container">
+            <h2 class="section-title">❌ Vous n'êtes pas du métier ? Vous ne pouvez PAS savoir.</h2>
+            <p style="text-align: center; font-size: 20px; max-width: 800px; margin: 0 auto 50px;">
+                Les arnaques et les abus dans le bâtiment sont monnaie courante.<br>
+                Et le pire ? <strong>Ils sont invisibles pour les non-initiés.</strong>
+            </p>
+            
+            <h3 style="text-align: center; font-size: 24px; margin-bottom: 30px;">Voici ce qu'on trouve régulièrement dans les devis :</h3>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>❌ Prix gonflés de 20 à 40%</h3>
+                    <p>Par rapport au marché réel, certains artisans majorent considérablement leurs tarifs.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Quantités de matériaux exagérées</h3>
+                    <p>Vous payez du stock qui ne sera jamais posé ou utilisé sur votre chantier.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Lignes floues ou inutiles</h3>
+                    <p>Des postes vagues qui font gonfler la facture sans justification claire.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Main d'œuvre surfacturée</h3>
+                    <p>Tarifs horaires ou forfaits largement au-dessus des standards du métier.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Mentions légales manquantes</h3>
+                    <p>Qui vous exposent en cas de litige ou de problème sur le chantier.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Résultat ?</h3>
+                    <p>Des milliers d'euros perdus... et vous ne le saurez jamais, parce que vous avez signé.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#formulaire" class="cta-button">Je veux protéger mon budget - 49,99€</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section-white">
+        <div class="container">
+            <h2 class="section-title">✅ Votre devis analysé par un artisan du métier. En toute discrétion.</h2>
+            <p style="text-align: center; font-size: 20px; max-width: 800px; margin: 0 auto 50px;">
+                Je ne suis pas un "expert généraliste" qui donne un avis vague.<br><br>
+                <strong>Je suis artisan couvreur depuis 2018.</strong> Et je travaille avec un réseau 
+                d'artisans de confiance dans chaque corps de métier : 
+                plomberie, électricité, maçonnerie, menuiserie, carrelage...
+            </p>
+
+            <h3 style="text-align: center; font-size: 24px; margin-bottom: 30px;">Quand vous m'envoyez votre devis :</h3>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Vous remplissez le formulaire</h3>
+                    <p>Upload de votre devis (PDF ou photo) + quelques infos sur le chantier. 2 minutes chrono.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Un artisan du métier analyse</h3>
+                    <p>Moi ou un artisan expert dans le domaine concerné relit TOUT : prix, quantitatifs, cohérence, mentions légales.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Vous recevez votre rapport PDF</h3>
+                    <p>En 24-72h. Un document clair et actionnable pour signer en confiance ou renégocier.</p>
+                </div>
+            </div>
+
+            <div style="background: #e3f2fd; padding: 30px; border-radius: 15px; margin-top: 50px; text-align: center;">
+                <h3 style="color: #1976d2; font-size: 24px;">🤐 Et tout ça en toute discrétion.</h3>
+                <p style="font-size: 18px; margin-top: 15px;">
+                    Votre artisan ne saura JAMAIS que vous avez fait vérifier son devis.
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#formulaire" class="cta-button">Envoyer mon devis maintenant - 49,99€</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Section -->
+    <section class="section-gray">
+        <div class="container">
+            <h2 class="section-title">📄 Votre rapport PDF : clair, précis, actionnable.</h2>
+            <p style="text-align: center; font-size: 20px; max-width: 800px; margin: 0 auto 50px;">
+                Vous ne recevez pas un avis vague du type "ça a l'air correct".<br>
+                Vous recevez un <strong>rapport PDF structuré</strong> qui vous dit EXACTEMENT :
+            </p>
+
+            <div class="report-preview">
+                <h3>📋 Contenu de votre rapport :</h3>
+                <ul>
+                    <li>Les anomalies détectées (prix, quantités, incohérences)</li>
+                    <li>Les lignes suspectes à questionner ou supprimer</li>
+                    <li>Les recommandations concrètes pour protéger vos intérêts</li>
+                    <li>Les points de vigilance avant signature</li>
+                    <li>Les mentions légales manquantes (si applicable)</li>
+                </ul>
+                <p style="margin-top: 30px; font-style: italic; color: #666;">
+                    Objectif : <strong>vous armer pour signer en confiance ou renégocier en position de force.</strong>
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#formulaire" class="cta-button">Je veux mon rapport - 49,99€</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section-white">
+        <div class="container">
+            <h2 class="section-title">🤔 Pourquoi faire vérifier votre devis AVANT de signer ?</h2>
+            <p style="text-align: center; font-size: 20px; margin-bottom: 50px;">
+                Parce qu'une fois signé, c'est trop tard.
+            </p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>✅ Vous signez en toute confiance</h3>
+                    <p>Plus de doutes, plus de nuits blanches. Vous savez que vous payez le juste prix.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✅ Vous pouvez renégocier</h3>
+                    <p>Avec notre rapport, vous avez des arguments concrets pour revoir certaines lignes.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✅ Vous évitez les mauvaises surprises</h3>
+                    <p>Un devis mal vérifié = des litiges, des retards, des coûts cachés.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✅ Vous protégez votre budget familial</h3>
+                    <p>49,99€ investis peuvent vous éviter de perdre 2000, 3000, 5000€ ou plus.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px; font-size: 22px; font-weight: bold; color: #dc3545;">
+                Un seul poste gonflé peut vous coûter 100 fois le prix de notre analyse.
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#formulaire" class="cta-button">Protéger mon budget maintenant - 49,99€</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-content">
+                <h2>🤝 Pourquoi me faire confiance ?</h2>
+                <p style="font-size: 20px; margin-bottom: 30px;">
+                    <strong>Je m'appelle Damien, je suis artisan couvreur depuis 2018.</strong>
+                </p>
+                <p style="font-size: 18px; margin-bottom: 20px;">
+                    J'ai vu trop de particuliers se faire avoir par des devis abusifs.<br>
+                    Des clients qui signent sans comprendre, par confiance aveugle ou par méconnaissance.
+                </p>
+                <p style="font-size: 18px; margin-bottom: 40px;">
+                    J'ai créé Negos Devis pour une raison simple :<br>
+                    <strong style="font-size: 24px;">Vous mettre à l'abri avant qu'il ne soit trop tard.</strong>
+                </p>
+
+                <div class="guarantee-box">
+                    <h3 style="font-size: 24px; margin-bottom: 20px;">Mon engagement :</h3>
+                    <ul>
+                        <li><strong>Discrétion absolue</strong> - Votre artisan ne sera jamais contacté</li>
+                        <li><strong>Analyse terrain</strong> - Par des artisans qui FONT le métier (pas des théoriciens)</li>
+                        <li><strong>Rapport clair</strong> - Pas de jargon technique incompréhensible</li>
+                        <li><strong>Aucune pression commerciale</strong> - Aucun appel, aucun spam, vous décidez</li>
+                    </ul>
+                    <p style="margin-top: 30px; font-size: 18px;">
+                        Je ne suis pas là pour vous vendre autre chose.<br>
+                        <strong>Je suis là pour vous protéger sur CE devis.</strong>
+                    </p>
+                </div>
+
+                <div style="margin-top: 50px;">
+                    <a href="#formulaire" class="cta-button">Je veux être protégé - 49,99€</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">💶 49,99€ pour sécuriser des milliers d'euros ?</h2>
+            <p style="font-size: 20px; color: white; margin-bottom: 50px;">Regardez les chiffres :</p>
+
+            <div class="pricing-box">
+                <h3 style="font-size: 28px; color: #dc3545; margin-bottom: 30px;">Un devis mal vérifié peut vous coûter :</h3>
+                
+                <div class="price-comparison">
+                    <div class="loss-item">❌ 800€ → Quantité de tuiles surestimée</div>
+                    <div class="loss-item">❌ 1200€ → Prix de la main d'œuvre gonflé</div>
+                    <div class="loss-item">❌ 2000€ → Matériaux haut de gamme facturés, entrée de gamme posés</div>
+                    <div class="loss-item">❌ 3500€ → Ligne "fournitures diverses" floue et abusive</div>
+                </div>
+
+                <p style="font-size: 24px; font-weight: bold; margin: 30px 0; color: #dc3545;">
+                    Total : jusqu'à 7500€ perdus sur un seul chantier.
+                </p>
+
+                <hr style="margin: 40px 0; border: none; border-top: 2px solid #eee;">
+
+                <p style="font-size: 24px; margin-bottom: 20px;">Pour seulement :</p>
+                <div class="price">49,99€</div>
+                <p style="font-size: 20px; margin-bottom: 30px;">vous savez EXACTEMENT ce que vous signez.</p>
+
+                <h3 style="font-size: 24px; margin: 30px 0;">Ce que vous obtenez :</h3>
+                <ul class="price-features">
+                    <li>Analyse complète par un artisan du métier</li>
+                    <li>Rapport PDF détaillé (8 à 12 pages)</li>
+                    <li>Réponse en 24-72h</li>
+                    <li>Discrétion totale garantie</li>
+                </ul>
+
+                <p style="font-size: 22px; font-weight: bold; margin-top: 40px; color: #667eea;">
+                    Le prix d'un resto pour deux...<br>
+                    ou la sécurité de votre projet travaux ?
+                </p>
+
+                <div style="margin-top: 50px;">
+                    <a href="#formulaire" class="cta-button">OUI, JE VEUX SÉCURISER MON DEVIS - 49,99€</a>
+                </div>
+
+                <p style="margin-top: 20px; font-size: 14px; color: #999;">
+                    🔒 Paiement sécurisé · Aucun abonnement · Aucun engagement
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discretion Section -->
+    <section class="section-white">
+        <div class="container">
+            <h2 class="section-title">🤐 "Mais... l'artisan va le savoir ?"</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 32px; font-weight: bold; color: #dc3545; margin-bottom: 30px;">
+                    NON. Jamais. C'est notre règle n°1.
+                </p>
+
+                <div style="background: #f8f9fa; padding: 40px; border-radius: 15px; margin: 40px 0;">
+                    <p style="font-size: 20px; margin-bottom: 20px;">
+                        On ne contacte JAMAIS votre artisan.<br>
+                        On n'intervient JAMAIS à votre place.<br>
+                        On ne révèle JAMAIS que vous avez fait vérifier le devis.
+                    </p>
+                    <p style="font-size: 24px; font-weight: bold; color: #667eea; margin-top: 30px;">
+                        Vous gardez 100% le contrôle.
+                    </p>
+                </div>
+
+                <p style="font-size: 20px; margin: 40px 0;">
+                    Notre rôle ? <strong>Vous donner les cartes en main.</strong><br><br>
+                    Après, c'est VOUS qui décidez :
+                </p>
+
+                <div style="text-align: left; max-width: 600px; margin: 30px auto;">
+                    <div style="padding: 15px; margin: 10px 0; background: white; border-left: 4px solid #28a745; border-radius: 5px;">
+                        ✅ Signer tel quel
+                    </div>
+                    <div style="padding: 15px; margin: 10px 0; background: white; border-left: 4px solid #28a745; border-radius: 5px;">
+                        ✅ Demander des clarifications
+                    </div>
+                    <div style="padding: 15px; margin: 10px 0; background: white; border-left: 4px solid #28a745; border-radius: 5px;">
+                        ✅ Renégocier certaines lignes
+                    </div>
+                    <div style="padding: 15px; margin: 10px 0; background: white; border-left: 4px solid #28a745; border-radius: 5px;">
+                        ✅ Chercher un autre prestataire
+                    </div>
+                </div>
+
+                <p style="font-size: 22px; font-weight: bold; margin-top: 50px; color: #667eea;">
+                    On vous arme. Vous agissez.
+                </p>
+
+                <div style="margin-top: 50px;">
+                    <a href="#formulaire" class="cta-button">Envoyer mon devis en toute discrétion</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-gray">
+        <div class="container">
+            <h2 class="section-title">❓ Questions fréquentes</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h3>🔹 C'est vraiment un artisan qui analyse ?</h3>
+                    <p>Oui. Moi (artisan couvreur depuis 2018) ou un artisan de confiance dans le corps de métier concerné (plombier, électricien, maçon, etc.).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>🔹 Combien de temps ça prend ?</h3>
+                    <p>Entre 24 et 72h maximum. Vous recevez votre rapport PDF par email.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>🔹 Mon artisan va le savoir ?</h3>
+                    <p>Non, jamais. Discrétion absolue. On ne contacte personne.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>🔹 Vous allez m'appeler pour me vendre autre chose ?</h3>
+                    <p>Non. Aucun appel, aucun spam. Juste votre rapport, point.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>🔹 Je peux envoyer plusieurs devis ?</h3>
+                    <p>Oui, mais c'est 49,99€ par devis (1 corps de métier = 1 devis).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>🔹 Et si le devis est bon ?</h3>
+                    <p>Parfait ! Vous signez en toute confiance. Au moins, vous SAVEZ.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>🔹 Vous proposez une garantie ?</h3>
+                    <p>Oui. Si notre analyse contient une erreur factuelle majeure, vous êtes remboursé intégralement. Simple et honnête.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>🔹 Ça marche pour tous types de travaux ?</h3>
+                    <p>Oui : toiture, plomberie, électricité, maçonnerie, menuiserie, carrelage, peinture, cuisine, salle de bain, etc.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#formulaire" class="cta-button">Envoyer mon devis maintenant</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta" id="formulaire">
+        <div class="container">
+            <h2 style="font-size: 48px; margin-bottom: 30px;">✅ Prêt à signer votre devis en toute confiance ?</h2>
+            <p style="font-size: 22px; margin-bottom: 50px;">Voici ce qui va se passer dans les prochaines minutes :</p>
+
+            <div class="cta-steps">
+                <div>1️⃣ Vous remplissez le formulaire (2 min)</div>
+                <div>2️⃣ Vous uploadez votre devis (PDF ou photo)</div>
+                <div>3️⃣ Vous payez 49,99€ de manière sécurisée</div>
+                <div>4️⃣ Vous recevez votre rapport PDF sous 24-72h</div>
+            </div>
+
+            <p style="font-size: 28px; font-weight: bold; margin: 50px 0;">
+                Plus de doutes. Plus d'inquiétudes.<br>
+                Juste la certitude de faire le bon choix.
+            </p>
+
+            <a href="https://negos-devis.systeme.io/soumission-devis" class="cta-button" style="font-size: 24px; padding: 25px 60px;">
+                JE PROTÈGE MON PROJET MAINTENANT - 49,99€
+            </a>
+
+            <div style="margin-top: 30px; font-size: 16px;">
+                🔒 Paiement 100% sécurisé<br>
+                🇫🇷 Service français<br>
+                🤐 Discrétion totale garantie
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section class="section-white" style="padding: 60px 20px;">
+        <div class="container" style="text-align: center;">
+            <h3 style="font-size: 28px; margin-bottom: 20px;">Pas encore de devis en main ?</h3>
+            <p style="font-size: 18px; margin-bottom: 30px;">
+                Suivez-nous sur les réseaux pour des conseils gratuits,<br>
+                des cas concrets et des erreurs à éviter :
+            </p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/17vNdPWK3s/?mibextid=wwXIfr" target="_blank" style="color: #667eea; font-weight: bold;">📘 Facebook</a>
+                <a href="https://www.instagram.com/negosdevis?igsh=MXQ2ZDIzc2xtODRzZA%3D%3D&utm_source=qr" target="_blank" style="color: #667eea; font-weight: bold;">📸 Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p style="font-size: 18px; margin-bottom: 20px;">
+                © 2025 Negos Devis - Créé par un artisan, pour protéger les particuliers.
+            </p>
+            <p style="font-size: 14px; opacity: 0.8;">
+                🔒 Paiement sécurisé · 🇫🇷 Service 100% français · 🤐 Discret & humain
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll pour les liens d'ancrage
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation au scroll (optionnel)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.step-card, .problem-card, .benefit-card, .faq-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
